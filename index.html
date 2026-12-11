@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRIANASHOP - Bantal Foto & Fashion Lucu</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#FFF5F8;padding-bottom:110px}
+.header{padding:16px 14px 0}.logo{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.logo-left{display:flex;align-items:center;gap:10px}
+.logo-icon{background:white;border:2px solid #FFC0D9;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px}
+.logo b{font-size:30px;color:#C2185B}
+.cart-btn{background:#FF6FA5;color:white;border:none;width:52px;height:52px;border-radius:50%;font-size:22px;position:relative;cursor:pointer}
+.cart-count{position:absolute;top:-4px;right:-4px;background:#C2185B;color:white;font-size:11px;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800}
+.clock-wrap{background:linear-gradient(135deg,#FF9EBD,#FF6FA5);border-radius:20px;padding:16px;margin:14px 14px 0;display:flex;align-items:center;gap:16px;color:white}
+.clock{width:92px;height:92px;background:white;border-radius:50%;position:relative;flex-shrink:0;border:4px solid #FFDCE9}
+.clock .num{position:absolute;font-size:10px;font-weight:800;color:#C2185B;transform:translate(-50%,-50%)}
+.hand{position:absolute;left:50%;bottom:50%;transform-origin:bottom center;border-radius:99px}
+#hHand{width:4px;height:22px;background:#C2185B;margin-left:-2px}
+#mHand{width:3px;height:32px;background:#333;margin-left:-1.5px}
+#sHand{width:1.5px;height:36px;background:#FF6FA5;margin-left:-0.75px}
+.dot{position:absolute;left:50%;top:50%;width:8px;height:8px;background:#C2185B;border-radius:50%;transform:translate(-50%,-50%)}
+.clock-info b{font-size:16px}.clock-info p{font-size:12px;margin-top:4px}
+.clock-info .open{background:rgba(255,255,255,.25);display:inline-block;padding:5px 10px;border-radius:999px;font-size:11px;font-weight:700;margin-top:8px}
+.search{background:white;border-radius:14px;display:flex;align-items:center;padding:13px 14px;margin-top:14px}
+.search input{border:none;outline:none;width:100%;font-size:14px;margin-left:8px}
+.banner{background:linear-gradient(135deg,#FF9EBD,#FF6FA5);color:white;border-radius:18px;padding:22px 16px;margin:14px;text-align:center}
+.banner h1{font-size:23px}.banner p{font-size:14px;margin-top:8px}
+.marquee{background:#C2185B;color:white;overflow:hidden;white-space:nowrap;padding:9px 0;margin:14px;border-radius:999px;font-size:12px;font-weight:700}
+.marquee span{display:inline-block;padding-left:100%;animation:jalan 18s linear infinite}
+@keyframes jalan{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
+.sec{padding:16px 14px 0}.sec h2{font-size:22px;color:#C2185B}
+.cat{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:12px 14px}
+.cat-item{text-align:center;text-decoration:none;cursor:pointer}.cat-icon{background:#FFDCE9;width:100%;aspect-ratio:1;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:36px}
+.cat-item p{font-size:11px;font-weight:600;color:#6A0F3A;margin-top:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 14px}
+.card{background:#FFF0F5;border-radius:18px;padding:12px;text-align:center}
+.card img{width:100%;height:125px;object-fit:cover;border-radius:12px;background:white}
+.card h3{font-size:13px;color:#6A0F3A;margin-top:10px;min-height:34px}.price{color:#C2185B;font-weight:800}
+.btn-beli{display:block;background:#FF6FA5;color:white;text-align:center;padding:11px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:8px;font-size:13px;border:none;width:100%;cursor:pointer}
+.btn-cart{display:block;background:white;color:#C2185B;border:1.5px solid #FF6FA5;text-align:center;padding:10px;border-radius:10px;font-weight:700;margin-top:6px;font-size:12px;width:100%;cursor:pointer}
+.btn-wa{display:block;background:#22C55E;color:white;text-align:center;padding:10px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:6px;font-size:12px;border:none;width:100%;cursor:pointer}
+.pay{background:white;margin:14px;border-radius:20px;padding:16px}.pay h3{color:#C2185B;text-align:center}
+.pay-item{background:#FFF5F8;border:1.5px dashed #FF6FA5;border-radius:14px;padding:12px;margin-top:10px;display:flex;justify-content:space-between;align-items:center}
+.copy{background:#FF6FA5;color:white;border:none;padding:8px 14px;border-radius:999px;font-weight:700;cursor:pointer}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;overflow-y:auto;padding:20px 14px}
+.modal-box{background:white;border-radius:20px;padding:20px;max-width:480px;margin:auto}
+.modal-box h3{color:#C2185B;text-align:center}
+.modal-box label{font-size:12px;font-weight:700;color:#333;display:block;margin-top:12px}
+.modal-box input,.modal-box textarea,.modal-box select{width:100%;padding:12px;border:1.5px solid #FFD6E5;border-radius:12px;margin-top:5px;font-size:14px;outline:none}
+.pay-opt{display:flex;gap:8px;margin-top:6px}.pay-opt button{flex:1;padding:10px;border:1.5px solid #FFD6E5;background:#FFF5F8;border-radius:12px;font-size:12px;font-weight:700;cursor:pointer}
+.pay-opt button.active{background:#FF6FA5;color:white;border-color:#FF6FA5}
+.cart-item{display:flex;gap:10px;background:#FFF5F8;border-radius:14px;padding:10px;margin-top:10px;align-items:center}
+.cart-item img{width:56px;height:56px;object-fit:cover;border-radius:10px}
+.qty{display:flex;gap:6px;align-items:center;margin-top:6px}.qty button{width:26px;height:26px;border-radius:50%;border:1.5px solid #FF6FA5;background:white;font-weight:800;cursor:pointer}
+.wa-float{position:fixed;bottom:88px;right:14px;background:#22C55E;color:white;padding:13px 18px;border-radius:999px;text-decoration:none;font-weight:800;z-index:100}
+.bottom{position:fixed;bottom:12px;left:12px;right:12px;background:white;display:flex;justify-content:space-around;padding:12px 0 10px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.12);z-index:99}
+.bottom a{text-align:center;text-decoration:none;color:#888;font-size:11px;font-weight:600}.bottom a.active{color:#FF6FA5}.bottom div{font-size:24px}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#C2185B;color:#fff;padding:11px 16px;border-radius:14px;font-size:12px;font-weight:700;z-index:999;display:none;text-align:center;max-width:90%;white-space:pre-line;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+</style>
+</head>
+<body>
+
+<div id="toastBox" class="toast"></div>
+
+<div class="header">
+<div class="logo">
+<div class="logo-left"><div class="logo-icon">🎀</div><b>Trianashop</b></div>
+<button class="cart-btn" onclick="bukaKeranjang()">🛒<span class="cart-count" id="cartCount">0</span></button>
+</div>
+<div class="search">🔍 <input id="search" placeholder="Cari bantal foto, fashion, cemilan" onkeyup="cari()"></div>
+</div>
+
+<div class="clock-wrap">
+<div class="clock">
+<span class="num" style="top:8%;left:50%">12</span><span class="num" style="top:50%;left:92%">3</span><span class="num" style="top:92%;left:50%">6</span><span class="num" style="top:50%;left:8%">9</span>
+<div class="hand" id="hHand"></div><div class="hand" id="mHand"></div><div class="hand" id="sHand"></div><div class="dot"></div>
+</div>
+<div class="clock-info">
+<b id="jamDigital">08:00:00 WIB</b>
+<p id="tanggalLengkap">Jumat, 11 Desember 2026</p>
+<p>Jam Operasional TRIANASHOP</p>
+<div class="open">🕗 Buka Jam 08.00 - 21.00 WIB</div>
+<p id="statusBuka" style="font-weight:700;margin-top:6px">● BUKA - Silahkan Order!</p>
+</div>
+</div>
+
+<div class="banner"><div>✨ ⭐ ✨</div><h1>Trianashop - Bantal Foto<br>& Fashion Lucu</h1><p>💗 Koleksi lucu & custom untuk kamu! 💛</p><p style="font-size:12px;background:rgba(255,255,255,.25);display:inline-block;padding:6px 12px;border-radius:999px;margin-top:10px">🕗 Buka Jam 08.00 - 21.00 WIB</p></div>
+<div class="marquee"><span>✨ TRIANASHOP AMAN TERPERCAYA ✨ TRIANASHOP AMAN TERPERCAYA ✨ TRIANASHOP AMAN TERPERCAYA ✨</span></div>
+
+<div class="sec"><h2>Kategori</h2></div>
+<div class="cat">
+<a class="cat-item" href="#produk" onclick="filterKat('Bantal Foto')"><div class="cat-icon">🛏️</div><p>Bantal Foto</p></a>
+<a class="cat-item" href="#produk" onclick="filterKat('Bantal Nama')"><div class="cat-icon">🏷️</div><p>Bantal Nama</p></a>
+<a class="cat-item" href="#produk" onclick="filterKat('Fashion')"><div class="cat-icon">👗</div><p>Fashion</p></a>
+<a class="cat-item" href="#produk" onclick="filterKat('Cemilan')"><div class="cat-icon">🍟</div><p>Cemilan</p></a>
+</div>
+
+<div class="sec" id="produk" style="display:flex;justify-content:space-between;align-items:center">
+  <h2>Produk Populer</h2>
+  <button id="btnResetKat" onclick="filterKat('')" style="display:none;background:#FFDCE9;color:#C2185B;border:none;padding:6px 12px;border-radius:999px;font-size:11px;font-weight:700;cursor:pointer">Semua Produk</button>
+</div>
+<div class="grid" id="listProduk"></div>
+
+<!-- KERANJANG -->
+<div class="modal" id="cartModal">
+<div class="modal-box">
+<h3>🛒 Keranjang Belanja - TRIANASHOP</h3>
+<div id="cartList"></div>
+<div id="cartTotal" style="text-align:right;font-weight:800;color:#C2185B;margin-top:14px;font-size:16px"></div>
+<p style="font-size:11px;color:#888;text-align:center;margin-top:6px">Ongkir dihitung Admin via WA ya, Bun! 🙏</p>
+<button class="btn-beli" onclick="bukaCheckout()">✅ CHECKOUT →</button>
+<button class="btn-wa" style="background:#999" onclick="document.getElementById('cartModal').style.display='none'">Lanjut Belanja</button>
+</div>
+</div>
+
+<!-- CHECKOUT -->
+<div class="modal" id="checkoutModal">
+<div class="modal-box">
+<h3>🛒 Checkout - TRIANASHOP</h3>
+<p id="checkoutRingkasan" style="font-size:12px;color:#555;background:#FFF5F8;padding:10px;border-radius:12px;margin-top:10px;line-height:1.6"></p>
+<label>Nama Lengkap *</label><input id="fNama" placeholder="Contoh: Sari Dewi">
+<label>Alamat Lengkap *</label><textarea id="fAlamat" rows="3" placeholder="Jl. Melati No.12, RT 05/RW 03, Bandung, Jawa Barat 40221"></textarea>
+<label>No WA Pembeli *</label><input id="fWA" placeholder="081234567890">
+<label>Pilih Pembayaran *</label>
+<div class="pay-opt">
+<button type="button" onclick="pilihBayar(this,'Mandiri','130-00-1639719-5')">🏦 Mandiri</button>
+<button type="button" onclick="pilihBayar(this,'DANA','085608791494')">💙 DANA</button>
+<button type="button" onclick="pilihBayar(this,'ShopeePay','081322042083')">🧡 ShopeePay</button>
+</div>
+<div id="bayarBox" style="display:none;background:#FFF5F8;border:1.5px dashed #FF6FA5;border-radius:14px;padding:12px;margin-top:10px">
+<p id="bayarInfo" style="font-size:13px;font-weight:700;color:#333;white-space:pre-line"></p>
+<p style="font-size:11px;color:#666;margin-top:4px">Salin dulu no rekeningnya ya, biar gampang transfer!</p>
+<button type="button" class="copy" style="margin-top:8px" onclick="salinBayar()">📋 Salin No Rekening</button>
+</div>
+<button class="btn-beli" onclick="buatPesanan()">✅ BUAT PESANAN - Kirim ke WA Admin →</button>
+<button class="btn-wa" style="background:#999" onclick="document.getElementById('checkoutModal').style.display='none'">Batal</button>
+</div>
+</div>
+
+<!-- SUDAH PESAN -->
+<div class="modal" id="sudahModal">
+<div class="modal-box" style="text-align:center">
+<h3>✅ Pesanan Dibuat!</h3>
+<p id="sudahText" style="font-size:13px;color:#555;line-height:1.6;margin-top:10px"></p>
+<a id="btnKirimAdmin" class="btn-beli" href="#" target="_blank">💬 Kirim Pesanan ke WA Admin →</a>
+<a id="btnNotifPembeli" class="btn-wa" href="#" target="_blank">🔔 Kirim Notifikasi "SEDANG DIPROSES" ke WA Pembeli →</a>
+<button class="btn-wa" style="background:#999" onclick="document.getElementById('sudahModal').style.display='none'">Tutup</button>
+</div>
+</div>
+
+<div class="pay">
+<h3>💳 Pembayaran - TRIANASHOP</h3>
+<p style="text-align:center;font-size:13px;font-weight:600;margin-top:6px">Pembayaran atas nama<br><span style="font-size:16px;color:#C2185B">AYU ASTRIANA DEWI</span></p>
+<div class="pay-item"><div><b>🏦 Bank Mandiri</b><small style="display:block;color:#666;font-size:12px">130-00-1639719-5<br>a.n. AYU ASTRIANA DEWI</small></div><button class="copy" onclick="copyText('1300016397195')">Salin</button></div>
+<div class="pay-item"><div><b>💙 DANA</b><small style="display:block;color:#666;font-size:12px">085608791494<br>a.n. AYU ASTRIANA DEWI</small></div><button class="copy" onclick="copyText('085608791494')">Salin</button></div>
+<div class="pay-item"><div><b>🧡 ShopeePay</b><small style="display:block;color:#666;font-size:12px">081322042083<br>a.n. AYU ASTRIANA DEWI</small></div><button class="copy" onclick="copyText('081322042083')">Salin</button></div>
+<p style="font-size:12px;color:#555;line-height:1.6;margin-top:12px"><b>Cara Order Baru (Pakai Keranjang):</b><br>1. Klik + KERANJANG di produk yang mau dibeli (boleh banyak!)<br>2. Klik ikon 🛒 di atas, cek total otomatis<br>3. Klik CHECKOUT, isi Nama, Alamat, No WA<br>4. Pilih Pembayaran, klik SALIN no rekening<br>5. Klik BUAT PESANAN, langsung ke WA Admin!<br>6. Transfer, kirim bukti, terima notifikasi SEDANG DIPROSES!</p>
+<a class="btn-wa" href="https://wa.me/6281322042083?text=Halo%20Admin%20TRIANASHOP%2C%20saya%20sudah%20transfer%2C%20ini%20bukti%20saya">✅ Saya Sudah Transfer - Kirim Bukti ke WA →</a>
+</div>
+
+<div class="pay">
+<h3>❓ Bantuan - TRIANASHOP</h3>
+<p style="font-size:13px;color:#555;line-height:1.7;margin-top:8px;text-align:center">Jam Operasional: <b>Jam 08.00 - 21.00 WIB</b><br>Admin fast respon di WA.<br><b>Admin WA:</b> 081322042083</p>
+<a class="btn-wa" href="https://wa.me/6281322042083?text=Halo%20Admin%20TRIANASHOP%2C%20saya%20butuh%20bantuan">Chat Admin via WhatsApp →</a>
+</div>
+
+<div style="text-align:center;padding:14px;font-size:12px;color:#999">🎀 TRIANASHOP 🎀<br>TRIANASHOP AMAN TERPERCAYA • 100% Original<br>Jam Operasional: Jam 08.00 - 21.00 WIB<br>© 2026 TRIANASHOP</div>
+<div class="marquee" style="margin:0 14px"><span>💗 TRIANASHOP AMAN TERPERCAYA • BELANJA AMAN • PROSES CEPAT • BUKA JAM 08.00 - 21.00 WIB 💗</span></div>
+
+<a class="wa-float" href="https://wa.me/6281322042083?text=Halo%20TRIANASHOP%2C%20saya%20mau%20order">💬 Chat WA</a>
+<div class="bottom">
+<a href="#" class="active" onclick="filterKat('')"><div>🏠</div>Beranda</a>
+<a href="#produk"><div>▦</div>Kategori</a>
+<a href="#" onclick="bukaKeranjang();return false"><div>🛒</div>Keranjang</a>
+<a href="https://wa.me/6281322042083"><div>💬</div>Chat</a>
+<a href="https://wa.me/6281322042083"><div>👤</div>Akun</a>
+</div>
+
+<script>
+const WA="6281322042083"; const SHOP="TRIANASHOP";
+let cart=[]; let bayarDipilih=""; let bayarNomor="";
+const produk=[
+  {name:"Bantal Foto Custom",cat:"Bantal Foto",price:45000,priceText:"Rp 45.000",desc:"Foto kamu sendiri, bahan lembut",img:"https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?w=600",rating:"⭐ ⭐ ⭐ ⭐ ⭐ 5.0"},
+  {name:"Bantal Nama Bayi",cat:"Bantal Nama",price:35000,priceText:"Rp 35.000",desc:"Request nama + tanggal lahir",img:"https://images.unsplash.com/photo-1519689680058-324335c77eba?w=600",rating:"⭐ ⭐ ⭐ ⭐ ⭐ 5.0"},
+  {name:"Dress Pink Fashion Wanita",cat:"Fashion",price:85000,priceText:"Rp 85.000",desc:"Dress pastel, S-XL, adem",img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600",rating:"⭐ ⭐ ⭐ ⭐ ⭐ 5.0"},
+  {name:"Cemilan Keripik Pedas",cat:"Cemilan",price:15000,priceText:"Rp 15.000",desc:"Pedas gurih, nagih! 250gr",img:"https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=600",rating:"⭐ ⭐ ⭐ ⭐ ⭐ 5.0"},
+  {name:"Google AI Plus 12 Bulan",cat:"Aplikasi & AI",price:55000,priceText:"Rp 55.000",desc:"Gemini Advanced, 2TB",img:"https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600",rating:"⭐ ⭐ ⭐ ⭐ ⭐ 5.0"},
+  {name:"Canva Pro 1 Bulan",cat:"Aplikasi & AI",price:25000,priceText:"Rp 25.000",desc:"Akun Pro, semua fitur",img:"https://images.unsplash.com/photo-1626785774573-4b799315345d?w=600",rating:"⭐ ⭐ ⭐ ⭐ ⭐ 5.0"}
+];
+
+function tampilToast(msg){
+  const el=document.getElementById('toastBox');
+  el.innerText=msg;
+  el.style.display='block';
+  clearTimeout(window._tTimer);
+  window._tTimer=setTimeout(()=>{el.style.display='none';},2800);
+}
+
+function salinClipboard(teks){
+  const ta=document.createElement('textarea');
+  ta.value=teks;
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  document.body.removeChild(ta);
+}
+
+function formatRp(n){return "Rp "+n.toLocaleString('id-ID');}
+
+function render(list){
+  document.getElementById('listProduk').innerHTML=list.map((p)=>{
+    const idxAsli=produk.indexOf(p);
+    return `
+    <div class="card">
+      <img src="${p.img}" alt="${p.name}">
+      <h3>${p.name}</h3>
+      <div style="color:#FFB300;font-size:13px">${p.rating}</div>
+      <div class="price">${p.priceText}</div>
+      <p style="font-size:11px;color:#888">${p.desc}</p>
+      <button class="btn-cart" onclick="tambahKeranjang(${idxAsli})">🛒 + KERANJANG</button>
+      <button class="btn-beli" onclick="beliLangsung(${idxAsli})">BELI LANGSUNG →</button>
+      <a class="btn-wa" href="https://wa.me/${WA}?text=${encodeURIComponent('Halo '+SHOP+', saya mau tanya '+p.name)}">💬 Chat WA</a>
+    </div>`;
+  }).join('');
+}
+render(produk);
+
+function cari(){
+  const q=document.getElementById('search').value.toLowerCase();
+  document.getElementById('btnResetKat').style.display='none';
+  render(produk.filter(p=>(p.name+' '+p.cat).toLowerCase().includes(q)));
+}
+
+function filterKat(kat){
+  document.getElementById('search').value='';
+  if(!kat){
+    document.getElementById('btnResetKat').style.display='none';
+    render(produk);
+    return;
+  }
+  document.getElementById('btnResetKat').style.display='inline-block';
+  render(produk.filter(p=>p.cat===kat));
+}
+
+function tambahKeranjang(i){
+  const ada=cart.find(c=>c.name===produk[i].name);
+  if(ada) ada.qty++; else cart.push({...produk[i],qty:1});
+  updateCart();
+  tampilToast(produk[i].name+' masuk keranjang! 🛒\nTotal item: '+cart.reduce((a,c)=>a+c.qty,0));
+}
+
+function beliLangsung(i){
+  cart=[{...produk[i],qty:1}];
+  updateCart();
+  bukaKeranjang();
+}
+
+function updateCart(){
+  document.getElementById('cartCount').innerText=cart.reduce((a,c)=>a+c.qty,0);
+}
+
+function bukaKeranjang(){
+  document.getElementById('cartModal').style.display='block';
+  if(cart.length===0){
+    document.getElementById('cartList').innerHTML='<p style="text-align:center;color:#888;padding:20px">Keranjang masih kosong, Bun! Yuk pilih produk dulu! 💗</p>';
+    document.getElementById('cartTotal').innerText='';
+    return;
+  }
+  document.getElementById('cartList').innerHTML=cart.map((c,idx)=>`
+  <div class="cart-item">
+    <img src="${c.img}" alt="${c.name}">
+    <div style="flex:1">
+      <b style="font-size:13px">${c.name}</b>
+      <p style="font-size:12px;color:#C2185B;font-weight:700">${c.priceText} x ${c.qty} = ${formatRp(c.price*c.qty)}</p>
+      <div class="qty">
+        <button onclick="ubahQty(${idx},-1)">-</button>
+        <b>${c.qty}</b>
+        <button onclick="ubahQty(${idx},1)">+</button>
+        <button onclick="hapusItem(${idx})" style="border-color:red;color:red;margin-left:6px">🗑️</button>
+      </div>
+    </div>
+  </div>`).join('');
+  const total=cart.reduce((a,c)=>a+c.price*c.qty,0);
+  document.getElementById('cartTotal').innerText='TOTAL: '+formatRp(total);
+}
+
+function ubahQty(idx,delta){
+  cart[idx].qty+=delta;
+  if(cart[idx].qty<=0) cart.splice(idx,1);
+  updateCart();
+  bukaKeranjang();
+}
+
+function hapusItem(idx){
+  cart.splice(idx,1);
+  updateCart();
+  bukaKeranjang();
+}
+
+function bukaCheckout(){
+  if(cart.length===0){
+    tampilToast('Keranjang masih kosong! Pilih produk dulu ya!');
+    return;
+  }
+  document.getElementById('cartModal').style.display='none';
+  document.getElementById('checkoutModal').style.display='block';
+  const total=cart.reduce((a,c)=>a+c.price*c.qty,0);
+  document.getElementById('checkoutRingkasan').innerHTML='<b>Ringkasan Pesanan:</b><br>'+cart.map(c=>`• ${c.name} x ${c.qty} = ${formatRp(c.price*c.qty)}`).join('<br>')+`<br><b>TOTAL: ${formatRp(total)}</b>`;
+}
+
+function pilihBayar(btn,metode,nomor){
+  document.querySelectorAll('.pay-opt button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  bayarDipilih=metode;
+  bayarNomor=nomor;
+  document.getElementById('bayarBox').style.display='block';
+  const label=metode==='Mandiri' ? 'Bank Mandiri - 130-00-1639719-5' : metode+' - '+nomor;
+  document.getElementById('bayarInfo').innerText='Transfer ke: '+label+'\na.n. AYU ASTRIANA DEWI';
+}
+
+function salinBayar(){
+  salinClipboard(bayarNomor.replace(/-/g,''));
+  tampilToast('Disalin: '+bayarNomor+'\nAtas nama AYU ASTRIANA DEWI\nSilahkan paste di M-Banking / DANA / ShopeePay ya!');
+}
+
+function buatPesanan(){
+  const nama=document.getElementById('fNama').value.trim();
+  const alamat=document.getElementById('fAlamat').value.trim();
+  const wa=document.getElementById('fWA').value.trim();
+  if(!nama||!alamat||!wa||!bayarDipilih){
+    tampilToast('Isi dulu ya Kak! Nama, Alamat, No WA, dan Pembayaran wajib diisi!');
+    return;
+  }
+  const total=cart.reduce((a,c)=>a+c.price*c.qty,0);
+  const orderNo='TRI'+Math.floor(10000+Math.random()*89999);
+  const waBersih=wa.replace(/^0/,'62').replace(/[^0-9]/g,'');
+  const listProduk=cart.map((c,i)=>`${i+1}. ${c.name} x ${c.qty} = ${formatRp(c.price*c.qty)}`).join('\n');
+  const pesanAdmin=`Halo ${SHOP}, Saya Mau Order!\n\nNo Pesanan: #${orderNo}\n\n${listProduk}\n\nTOTAL: ${formatRp(total)}\n\nNama: ${nama}\nAlamat Lengkap: ${alamat}\nNo WA Pembeli: ${wa}\nPembayaran: ${bayarDipilih} - ${bayarNomor} a.n. AYU ASTRIANA DEWI\n\nSaya sudah isi form, mau transfer sekarang ya!`;
+  const pesanNotif=`Halo ${nama}! 🎀\n\nPesanan #${orderNo} SEDANG DIPROSES\n\n✅ Pembayaran berhasil diterima\n✅ Produk sedang disiapkan:\n${listProduk}\n\nTOTAL: ${formatRp(total)}\nAlamat: ${alamat}\nEstimasi pengiriman 2-3 hari\nTerima kasih telah berbelanja di ${SHOP} 💗\nJam Operasional: Jam 08.00 - 21.00 WIB\nAdmin WA: 081322042083`;
+  document.getElementById('checkoutModal').style.display='none';
+  document.getElementById('sudahModal').style.display='block';
+  document.getElementById('sudahText').innerHTML=`No Pesanan: <b>#${orderNo}</b><br>${cart.map(c=>`${c.name} x ${c.qty}`).join('<br>')}<br><b>TOTAL: ${formatRp(total)}</b><br>Nama: ${nama}<br>Pembayaran: ${bayarDipilih} - ${bayarNomor}<br><br>1. Klik tombol pertama, kirim pesanan ke WA Admin (otomatis!)<br>2. Transfer ke no rekening yang sudah disalin, kirim bukti<br>3. Klik tombol kedua untuk kirim notifikasi SEDANG DIPROSES!`;
+  document.getElementById('btnKirimAdmin').href=`https://wa.me/${WA}?text=${encodeURIComponent(pesanAdmin)}`;
+  document.getElementById('btnNotifPembeli').href=`https://wa.me/${waBersih}?text=${encodeURIComponent(pesanNotif)}`;
+  cart=[];
+  updateCart();
+}
+
+function copyText(t){
+  salinClipboard(t);
+  tampilToast('Disalin: '+t+'\nAtas nama AYU ASTRIANA DEWI');
+}
+
+function updateJam(){
+  const now=new Date();
+  const h=now.getHours(), m=now.getMinutes(), s=now.getSeconds();
+  document.getElementById('hHand').style.transform=`rotate(${(h%12)*30 + m*0.5}deg)`;
+  document.getElementById('mHand').style.transform=`rotate(${m*6 + s*0.1}deg)`;
+  document.getElementById('sHand').style.transform=`rotate(${s*6}deg)`;
+  document.getElementById('jamDigital').innerText=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+' WIB';
+  const hari=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'][now.getDay()];
+  const bulan=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'][now.getMonth()];
+  document.getElementById('tanggalLengkap').innerText=`${hari}, ${now.getDate()} ${bulan} ${now.getFullYear()}`;
+  document.getElementById('statusBuka').innerText=(h>=8 && h<21) ? '● BUKA - Silahkan Order!' : '● TUTUP - Buka Lagi Jam 08.00 WIB';
+}
+setInterval(updateJam,1000);
+updateJam();
+</script>
+</body>
+</html>
